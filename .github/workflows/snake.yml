@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -19,13 +23,36 @@ jobs:
         with:
           github_user_name: Marcosggomes1104
           outputs: |
-            dist/snake.svg?color_snake=#0891B2
-            dist/snake-dark.svg?palette=github-dark&color_snake=#2DD4BF
+            dist/snake.svg?color_snake=%230891B2
+            dist/snake-dark.svg?palette=github-dark&color_snake=%232DD4BF
 
       - name: Publish animation
-        uses: crazy-max/ghaction-github-pages@v3.1.0
-        with:
-          target_branch: output
-          build_dir: dist
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh auth setup-git
+
+          git clone "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/snake-repo"
+
+          cd "$RUNNER_TEMP/snake-repo"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git show-ref --verify --quiet refs/remotes/origin/output; then
+            git switch -c output --track origin/output
+          else
+            git switch --orphan output
+          fi
+
+          cp "$GITHUB_WORKSPACE/dist/snake.svg" .
+          cp "$GITHUB_WORKSPACE/dist/snake-dark.svg" .
+
+          git add snake.svg snake-dark.svg
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+          else
+            git commit -m "Update contribution snake"
+            git push origin output
+          fi
