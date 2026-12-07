@@ -1,3 +1,4 @@
+[README (1).md](https://github.com/user-attachments/files/35998119/README.1.md)
 <div align="center">
 
 <img width="100%" alt="Marcos | Cybersecurity journey" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0D1117,50:064E3B,100:0891B2&amp;height=190&amp;section=header&amp;text=MARCOS&amp;fontSize=56&amp;fontColor=FFFFFF&amp;desc=CYBERSECURITY%20JOURNEY&amp;descAlignY=65" />
@@ -63,38 +64,24 @@ marcos@cyberlab:~$ whoami
 
 <div align="center">
 
-[![Followers](https://img.shields.io/github/followers/Marcosggomes1104?style=for-the-badge&color=0D1117&label=Followers&logo=github&logoColor=2DD4BF)](https://github.com/Marcosggomes1104?tab=followers)
-[![Stars](https://img.shields.io/github/stars/Marcosggomes1104?style=for-the-badge&color=0D1117&label=Stars)](https://github.com/Marcosggomes1104?tab=repositories)
+[![Followers](https://img.shields.io/github/followers/Marcosggomes1104?style=for-the-badge&color=064E3B&label=Followers&logo=github&logoColor=2DD4BF)](https://github.com/Marcosggomes1104?tab=followers)
+[![Stars](https://img.shields.io/github/stars/Marcosggomes1104?style=for-the-badge&color=064E3B&label=Stars)](https://github.com/Marcosggomes1104?tab=repositories)
 
-[![Activity graph](https://github-readme-activity-graph.vercel.app/graph?username=Marcosggomes1104&bg_color=0D1117&color=2DD4BF&line=22D3EE&point=FFFFFF&hide_border=true&area=true)](https://github.com/Marcosggomes1104#contribution-activity)
+### Contribution streak
 
-[Ver contribuições diretamente no GitHub](https://github.com/Marcosggomes1104#contribution-activity)
+<a href="https://github.com/Marcosggomes1104#contribution-activity">
+  <img width="480" alt="Contribution streak" src="https://streak-stats.demolab.com/?user=Marcosggomes1104&amp;theme=github-dark-blue&amp;hide_border=true" />
+</a>
 
-</div>
+[![Contribution activity](https://img.shields.io/badge/CONTRIBUTION_ACTIVITY-064E3B?style=for-the-badge&logo=github&logoColor=2DD4BF)](https://github.com/Marcosggomes1104#contribution-activity)
+[![Repositories](https://img.shields.io/badge/REPOSITORIES-0D1117?style=for-the-badge&logo=github&logoColor=2DD4BF)](https://github.com/Marcosggomes1104?tab=repositories)
 
-<details>
-<summary>Estatísticas complementares (serviços externos)</summary>
-
-<div align="center">
-
-<img width="420" alt="GitHub Stats" src="https://github-readme-stats.vercel.app/api?username=Marcosggomes1104&amp;show_icons=true&amp;theme=github_dark&amp;hide_border=true" />
-
-<img width="480" alt="Contribution streak" src="https://streak-stats.demolab.com/?user=Marcosggomes1104&amp;theme=github-dark-blue&amp;hide_border=true" />
-
-<img alt="GitHub trophies" src="https://github-profile-trophy.vercel.app/?username=Marcosggomes1104&amp;theme=algolia&amp;no-frame=true&amp;column=3" />
+[Ver gráfico de contribuições e atividade no GitHub](https://github.com/Marcosggomes1104#contribution-activity)
 
 </div>
 
-Os gráficos dependem da disponibilidade dos serviços externos.
-
-</details>
-
-<!-- Snake: descomente somente depois de confirmar que o workflow gerou os dois SVGs no branch output.
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Marcosggomes1104/Marcosggomes1104/output/github-contribution-grid-snake-dark.svg">
-  <img alt="Contribution snake" src="https://raw.githubusercontent.com/Marcosggomes1104/Marcosggomes1104/output/github-contribution-grid-snake.svg">
-</picture>
--->
+<!-- GitHub Stats, Activity Graph e Trophies externos removidos por falhas de carregamento.
+     Snake: adicionar somente após gerar e verificar os SVGs no branch output. -->
 
 ---
 
