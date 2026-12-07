@@ -1,5 +1,3 @@
-[Uploading README.md…]()
-
 <div align="center">
 
 <img width="100%" alt="Marcos | Cybersecurity journey" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0D1117,50:064E3B,100:0891B2&amp;height=190&amp;section=header&amp;text=MARCOS&amp;fontSize=56&amp;fontColor=FFFFFF&amp;desc=CYBERSECURITY%20JOURNEY&amp;descAlignY=65" />
