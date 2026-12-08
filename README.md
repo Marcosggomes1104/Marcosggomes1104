@@ -67,6 +67,14 @@ marcos@cyberlab:~$ whoami
 [![Followers](https://img.shields.io/github/followers/Marcosggomes1104?style=for-the-badge&color=064E3B&label=Followers&logo=github&logoColor=2DD4BF)](https://github.com/Marcosggomes1104?tab=followers)
 [![Stars](https://img.shields.io/github/stars/Marcosggomes1104?style=for-the-badge&color=064E3B&label=Stars)](https://github.com/Marcosggomes1104?tab=repositories)
 
+<div align="center">
+
+<img src="./profile/stats.svg"
+     alt="GitHub Statistics"
+     width="480"/>
+
+</div>
+
 ### Contribution streak
 
 <a href="https://github.com/Marcosggomes1104#contribution-activity">
