@@ -85,7 +85,24 @@ marcos@cyberlab:~$ whoami
 
 ---
 
-## 05 / Connect
+## 05 / Contribution matrix
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Marcosggomes1104/Marcosggomes1104/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Marcosggomes1104/Marcosggomes1104/output/snake.svg">
+  <img alt="Contribution Snake" src="https://raw.githubusercontent.com/Marcosggomes1104/Marcosggomes1104/output/snake.svg">
+</picture>
+
+<br>
+<sub>Every contribution is a step forward.</sub>
+
+</div>
+
+---
+
+## 06 / Connect
 
 [![GitHub](https://img.shields.io/badge/Connect_on_GitHub-0D1117?style=for-the-badge&logo=github&logoColor=2DD4BF)](https://github.com/Marcosggomes1104)
 
