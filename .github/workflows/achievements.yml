@@ -1,0 +1,349 @@
+
+name: Cybersecurity Achievement System
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-achievements
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Generate Achievements
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          from datetime import date, timedelta
+          from xml.sax.saxutils import escape
+
+          username = "Marcosggomes1104"
+
+          query = '''
+          query($login: String!, $cursor: String) {
+            user(login: $login) {
+              repositories(
+                first: 100
+                after: $cursor
+                privacy: PUBLIC
+                ownerAffiliations: OWNER
+              ) {
+                totalCount
+                nodes {
+                  stargazerCount
+                }
+                pageInfo {
+                  hasNextPage
+                  endCursor
+                }
+              }
+            }
+          }
+          '''
+
+          def graphql(query, **variables):
+              payload = json.dumps({
+                  "query": query,
+                  "variables": variables
+              })
+
+              response = subprocess.check_output(
+                  ["gh", "api", "graphql", "--input", "-"],
+                  input=payload.encode()
+              )
+
+              data = json.loads(response)
+
+              if data.get("errors"):
+                  raise RuntimeError(data["errors"])
+
+              return data["data"]
+
+          stars = 0
+          repositories = 0
+          cursor = None
+
+          while True:
+              result = graphql(
+                  query, login=username, cursor=cursor
+              )["user"]["repositories"]
+
+              repositories = result["totalCount"]
+
+              stars += sum(
+                  repo["stargazerCount"]
+                  for repo in result["nodes"]
+              )
+
+              if not result["pageInfo"]["hasNextPage"]:
+                  break
+
+              cursor = result["pageInfo"]["endCursor"]
+
+          calendar_query = '''
+          query($login: String!) {
+            user(login: $login) {
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                    }
+                  }
+                }
+              }
+            }
+          }
+          '''
+
+          calendar = graphql(
+              calendar_query, login=username
+          )["user"]["contributionsCollection"]["contributionCalendar"]
+
+          contributions = calendar["totalContributions"]
+
+          days = sorted(
+              [
+                  day
+                  for week in calendar["weeks"]
+                  for day in week["contributionDays"]
+              ],
+              key=lambda day: day["date"]
+          )
+
+          longest_streak = 0
+          current_streak = 0
+          previous_date = None
+
+          for day in days:
+              day_date = date.fromisoformat(day["date"])
+
+              if day["contributionCount"] > 0:
+                  if previous_date == day_date - timedelta(days=1):
+                      current_streak += 1
+                  else:
+                      current_streak = 1
+
+                  longest_streak = max(
+                      longest_streak, current_streak
+                  )
+              else:
+                  current_streak = 0
+
+              previous_date = day_date
+
+          achievements = [
+              ("01", "First Repository",
+               "1 public repository", repositories, 1),
+
+              ("02", "Code Initiate",
+               "10 contributions", contributions, 10),
+
+              ("03", "Code Explorer",
+               "100 contributions", contributions, 100),
+
+              ("04", "Rising Star",
+               "1 star earned", stars, 1),
+
+              ("05", "Consistency",
+               "7 consecutive days", longest_streak, 7),
+
+              ("06", "Code Veteran",
+               "1000 contributions", contributions, 1000)
+          ]
+
+          state_file = Path("profile/achievements.json")
+
+          previous = (
+              json.loads(state_file.read_text())
+              if state_file.exists()
+              else []
+          )
+
+          unlocked_ids = set(previous)
+
+          for ident, name, description, value, target in achievements:
+              if value >= target:
+                  unlocked_ids.add(ident)
+
+          unlocked = sum(
+              ident in unlocked_ids
+              for ident, *_ in achievements
+          )
+
+          percentage = unlocked / len(achievements)
+
+          svg = ['''
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="900" height="480"
+               viewBox="0 0 900 480">
+
+            <defs>
+              <linearGradient id="header">
+                <stop offset="0%" stop-color="#2DD4BF"/>
+                <stop offset="100%" stop-color="#58A6FF"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="900" height="480"
+                  rx="12" fill="#0D1117"/>
+
+            <g font-family="monospace">
+
+              <text x="28" y="38" font-size="22"
+                    font-weight="bold" fill="url(#header)">
+                ACHIEVEMENT SYSTEM
+              </text>
+
+              <text x="28" y="60" font-size="12"
+                    fill="#8B949E">
+                CYBERSECURITY / PROGRESSION
+              </text>
+
+              <line x1="28" y1="77" x2="872" y2="77"
+                    stroke="#30363D"/>
+          ''']
+
+          for i, achievement in enumerate(achievements):
+              ident, name, description, value, target = achievement
+
+              active = ident in unlocked_ids
+
+              x = 28 + (i % 3) * 286
+              y = 94 + (i // 3) * 146
+
+              accent = "#2DD4BF" if active else "#484F58"
+              text = "#E6EDF3" if active else "#8B949E"
+              status = "UNLOCKED" if active else "LOCKED"
+              progress = min(value / target, 1)
+
+              if active:
+                  progress = 1
+
+              svg.append(f'''
+                <rect x="{x}" y="{y}"
+                      width="272" height="132" rx="10"
+                      fill="#161B22" stroke="{accent}"/>
+
+                <path d="M{x+24} {y+14}
+                         l14 8 v16 l-14 8 l-14 -8 v-16 z"
+                      fill="none" stroke="{accent}"
+                      stroke-width="2"/>
+
+                <text x="{x+24}" y="{y+34}"
+                      text-anchor="middle"
+                      font-size="11" fill="{accent}">
+                  {ident}
+                </text>
+
+                <text x="{x+48}" y="{y+32}"
+                      font-size="15" font-weight="bold"
+                      fill="{text}">
+                  {escape(name)}
+                </text>
+
+                <text x="{x+14}" y="{y+62}"
+                      font-size="12" fill="#8B949E">
+                  {escape(description)}
+                </text>
+
+                <rect x="{x+14}" y="{y+78}"
+                      width="244" height="5" rx="2"
+                      fill="#30363D"/>
+
+                <rect x="{x+14}" y="{y+78}"
+                      width="{244*progress:.2f}" height="5"
+                      rx="2" fill="{accent}"/>
+
+                <text x="{x+14}" y="{y+108}"
+                      font-size="11" fill="{accent}">
+                  [{status}]
+                </text>
+
+                <text x="{x+258}" y="{y+108}"
+                      text-anchor="end"
+                      font-size="11" fill="{text}">
+                  {value}/{target}
+                </text>
+              ''')
+
+          svg.append(f'''
+              <line x1="28" y1="386" x2="872" y2="386"
+                    stroke="#30363D"/>
+
+              <text x="28" y="409"
+                    font-size="12" fill="#8B949E">
+                ACHIEVEMENTS UNLOCKED
+              </text>
+
+              <text x="872" y="409"
+                    text-anchor="end"
+                    font-size="14" fill="#2DD4BF">
+                {unlocked} / {len(achievements)}
+              </text>
+
+              <rect x="28" y="424"
+                    width="844" height="8" rx="4"
+                    fill="#30363D"/>
+
+              <rect x="28" y="424"
+                    width="{844*percentage:.2f}" height="8"
+                    rx="4" fill="url(#header)"/>
+
+              <text x="450" y="458"
+                    text-anchor="middle"
+                    font-size="12" fill="#8B949E">
+                PROGRESS IS EARNED, NOT GIVEN.
+              </text>
+
+            </g>
+          </svg>
+          ''')
+
+          Path("profile").mkdir(exist_ok=True)
+
+          Path("profile/achievements.svg").write_text(
+              "".join(svg), encoding="utf-8"
+          )
+
+          state_file.write_text(
+              json.dumps(sorted(unlocked_ids), indent=2),
+              encoding="utf-8"
+          )
+
+          print(f"Achievements unlocked: {unlocked}/6")
+          print("Achievement system generated successfully.")
+          PY
+
+      - name: Publish Achievements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add profile/achievements.svg profile/achievements.json
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+          else
+            git commit -m "Update achievement system"
+            git pull --rebase
+            git push
+          fi
