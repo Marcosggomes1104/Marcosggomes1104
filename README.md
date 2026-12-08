@@ -88,8 +88,13 @@ marcos@cyberlab:~$ whoami
 
 </div>
 
-<!-- GitHub Stats, Activity Graph e Trophies externos removidos por falhas de carregamento.
-     Snake: adicionar somente após gerar e verificar os SVGs no branch output. -->
+<div align="center">
+
+<img src="./profile/activity.svg"
+     alt="GitHub Activity Graph"
+     width="100%"/>
+
+</div>
 
 ---
 
