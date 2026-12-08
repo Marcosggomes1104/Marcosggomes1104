@@ -115,7 +115,23 @@ marcos@cyberlab:~$ whoami
 
 ---
 
-## 06 / Connect
+## 06 / Achievement system
+
+<div align="center">
+
+<img src="./profile/achievements.svg"
+     alt="GitHub Achievement System"
+     width="100%"/>
+
+<br>
+
+<sub>Every achievement represents real progress.</sub>
+
+</div>
+
+---
+
+## 07 / Connect
 
 [![GitHub](https://img.shields.io/badge/Connect_on_GitHub-0D1117?style=for-the-badge&logo=github&logoColor=2DD4BF)](https://github.com/Marcosggomes1104)
 
