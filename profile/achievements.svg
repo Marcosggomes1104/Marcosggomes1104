@@ -115,7 +115,7 @@
       <text x="572" y="202"
             text-anchor="end"
             font-size="11" fill="#E6EDF3">
-        28/10
+        29/10
       </text>
     
       <rect x="600" y="94"
@@ -149,7 +149,7 @@
             fill="#30363D"/>
 
       <rect x="614" y="172"
-            width="68.32" height="5"
+            width="70.76" height="5"
             rx="2" fill="#484F58"/>
 
       <text x="614" y="202"
@@ -160,7 +160,7 @@
       <text x="858" y="202"
             text-anchor="end"
             font-size="11" fill="#8B949E">
-        28/100
+        29/100
       </text>
     
       <rect x="28" y="240"
@@ -284,7 +284,7 @@
             fill="#30363D"/>
 
       <rect x="614" y="318"
-            width="6.83" height="5"
+            width="7.08" height="5"
             rx="2" fill="#484F58"/>
 
       <text x="614" y="348"
@@ -295,7 +295,7 @@
       <text x="858" y="348"
             text-anchor="end"
             font-size="11" fill="#8B949E">
-        28/1000
+        29/1000
       </text>
     
     <line x1="28" y1="386" x2="872" y2="386"
